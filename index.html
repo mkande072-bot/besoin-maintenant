@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b25">
+<title>Besoin Maintenant — Trouvez un professionnel près de vous</title>
+<style>
+:root{--ink:#142b25;--green:#176b50;--lime:#d9f36a;--paper:#f5f7f3;--muted:#68766f;--line:#e2e9e3;--white:#fff;--orange:#ffb45e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:0 18px}
+header{background:var(--ink);color:white;padding:16px 0 54px;position:relative;overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;letter-spacing:-.5px}
+.logo{width:38px;height:38px;border-radius:13px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:20px}
+.navbtn{border:1px solid #ffffff55;color:white;background:transparent;border-radius:22px;padding:9px 14px;font-weight:700}
+.hero{padding:46px 0 0;max-width:720px}.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(38px,8vw,64px);line-height:1.02;letter-spacing:-2.7px;margin:13px 0}
+.hero p{color:#d4e0d9;font-size:17px;line-height:1.55;max-width:550px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{border:0;border-radius:13px;padding:14px 18px;font-weight:800;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+.primary{background:var(--lime);color:var(--ink)}.secondary{background:white;color:var(--ink)}
+main{padding:26px 0 60px}.searchbox{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 12px 35px #122b2010;margin-top:-43px;position:relative}
+.searchrow{display:grid;grid-template-columns:1fr 1fr auto;gap:9px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b5018}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}
+h2{font-size:24px;letter-spacing:-.8px;margin:0}.sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--ink);min-height:116px}
+.tile .emoji{font-size:25px}.tile strong{display:block;margin:10px 0 3px}.tile small{color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{background:#edf5d3;color:#45600b;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:850}
+.empty{border:1px dashed #cbd7ce;border-radius:14px;padding:22px;text-align:center;color:var(--muted);margin-top:13px}
+.empty b{color:var(--ink);display:block;margin-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.pro{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.pro strong{display:block}.pro small{color:var(--muted)}.pro .pill{display:inline-block;background:#f0f4f1;border-radius:20px;padding:5px 8px;font-size:11px;margin:8px 4px 0 0}
+.cta{margin-top:22px;background:var(--lime);border-radius:19px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.cta h2{max-width:460px}.cta p{margin:7px 0 0;color:#40502b}
+footer{background:var(--ink);color:#d5e1da;padding:25px 0;font-size:13px}footer strong{color:white}
+.modal{display:none;position:fixed;inset:0;background:#071b16b8;z-index:10;padding:16px;overflow:auto}.modal.show{display:flex;align-items:flex-start;justify-content:center}
+.dialog{background:white;border-radius:20px;padding:20px;width:min(100%,520px);margin:20px auto;height:max-content}
+.dialogtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.close{border:0;background:#edf2ee;border-radius:50%;width:35px;height:35px;font-size:20px}
+form{display:grid;gap:11px}label{font-size:13px;font-weight:750}label input,label select,label textarea{margin-top:6px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.success{display:none;background:#edf8e9;border:1px solid #cbe8c3;padding:13px;border-radius:12px;color:#285b2d;margin-top:12px}
+@media(max-width:650px){.searchrow{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}.hero{padding-top:35px}h1{letter-spacing:-1.8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav><div class="brand"><div class="logo">⌁</div>Besoin Maintenant</div><div style="display:flex;gap:8px;align-items:center"><a class="navbtn" style="text-decoration:none" href="https://wa.me/221776687644" target="_blank" rel="noopener">WhatsApp</a><button class="navbtn" onclick="openModal('provider')">Espace prestataire</button></div></nav>
+  <section class="hero">
+   <div class="eyebrow">Sangalkam · Rufisque · Dakar</div>
+   <h1>Un besoin.<br>La bonne personne.<br><span style="color:var(--lime)">Maintenant.</span></h1>
+   <p>Trouvez des professionnels et des services près de chez vous. Publiez gratuitement votre besoin et échangez directement avec les prestataires.</p>
+   <div class="hero-actions"><button class="btn primary" onclick="openModal('need')">＋ Publier un besoin</button><button class="btn secondary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Trouver un service ↓</button><a class="btn secondary" style="text-decoration:none" href="https://wa.me/221776687644?text=Bonjour%2C%20je%20souhaite%20contacter%20Besoin%20Maintenant." target="_blank" rel="noopener">Contacter l’équipe</a></div>
+  </section>
+ </div>
+</header>
+<main class="wrap">
+ <section class="searchbox">
+  <div class="searchrow">
+   <input id="search" placeholder="Quel service recherchez-vous ?" aria-label="Recherche">
+   <select id="zone"><option value="">Toute la zone</option><option>Sangalkam</option><option>Rufisque</option><option>Dakar</option></select>
+   <button class="btn" style="background:var(--ink);color:white" onclick="searchServices()">Rechercher</button>
+  </div>
+ </section>
+ <section id="categories">
+  <div class="sectionhead"><div><h2>De quoi avez-vous besoin ?</h2><p class="sub">Choisissez une catégorie pour commencer.</p></div></div>
+  <div class="grid">
+   <button class="tile" onclick="chooseCategory('Réparation téléphone')"><span class="emoji">📱</span><strong>Téléphones</strong><small>Réparation, accessoires</small></button>
+   <button class="tile" onclick="chooseCategory('Informatique')"><span class="emoji">💻</span><strong>Informatique</strong><small>PC, dépannage, logiciels</small></button>
+   <button class="tile" onclick="chooseCategory('Plomberie')"><span class="emoji">🔧</span><strong>Plomberie</strong><small>Fuite, installation</small></button>
+   <button class="tile" onclick="chooseCategory('Électricité')"><span class="emoji">💡</span><strong>Électricité</strong><small>Panne, installation</small></button>
+   <button class="tile" onclick="chooseCategory('Livraison')"><span class="emoji">🛵</span><strong>Livraison</strong><small>Courses, colis</small></button>
+   <button class="tile" onclick="chooseCategory('Autre service')"><span class="emoji">🧰</span><strong>Autres services</strong><small>Décrivez votre besoin</small></button>
+  </div>
+ </section>
+ <section class="panel" id="results">
+  <div class="panelhead"><div><h2>Prestataires disponibles</h2><p class="sub">Les professionnels inscrits dans votre zone.</p></div><span class="tag">LANCEMENT</span></div>
+  <div class="empty"><b>Nous accueillons nos premiers prestataires.</b> Aucun professionnel vérifié n'est encore affiché. Vous êtes prestataire ? Rejoignez le lancement.</div>
+ </section>
+ <section class="cta">
+  <div><h2>Vous proposez un service ? Trouvez vos prochains clients.</h2><p>Inscrivez votre activité et découvrez nos offres de visibilité.</p></div>
+  <button class="btn" style="background:var(--ink);color:white" onclick="openModal('provider')">Devenir prestataire →</button>
+ </section>
+ <section class="panel">
+  <h2>Comment ça marche ?</h2>
+  <div class="cards">
+   <div class="pro"><strong>1. Décrivez votre besoin</strong><small>Service, quartier, délai et budget indicatif.</small></div>
+   <div class="pro"><strong>2. Recevez des contacts</strong><small>Les prestataires intéressés vous répondent directement.</small></div>
+   <div class="pro"><strong>3. Choisissez librement</strong><small>Discutez du prix et vérifiez le professionnel avant tout paiement.</small></div>
+   <div class="pro"><strong>Pour les pros</strong><small>Créez votre fiche et choisissez une offre de visibilité payante.</small></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><strong>Besoin Maintenant</strong><br>La mise en relation locale, simplement.<br><br>Contact WhatsApp : <a style="color:var(--lime)" href="https://wa.me/221776687644" target="_blank" rel="noopener">+221 77 668 76 44</a><br>Zone de lancement : Sangalkam, Rufisque et Dakar.<br><span style="opacity:.7">Plateforme indépendante. Vérifiez les prestataires et convenez des conditions avant toute transaction.</span></div></footer>
+
+<div class="modal" id="needModal" role="dialog" aria-modal="true" aria-label="Publier un besoin">
+ <div class="dialog"><div class="dialogtop"><h2>Publier un besoin</h2><button class="close" onclick="closeModal('need')">×</button></div>
+ <form id="needForm">
+  <label>Quel service recherchez-vous ?<select id="needCat" required><option value="">Choisir une catégorie</option><option>Réparation téléphone</option><option>Informatique</option><option>Plomberie</option><option>Électricité</option><option>Livraison</option><option>Autre service</option></select></label>
+  <label>Décrivez votre besoin<textarea id="needDesc" rows="3" required placeholder="Ex. Mon téléphone ne charge plus…"></textarea></label>
+  <label>Votre zone<select id="needZone" required><option value="">Choisir</option><option>Sangalkam</option><option>Rufisque</option><option>Dakar</option></select></label>
+  <label>Votre prénom<input id="needName" required placeholder="Prénom"></label>
+  <label>Votre numéro WhatsApp<input id="needPhone" required inputmode="tel" placeholder="Ex. 77 000 00 00"></label>
+  <button class="btn primary" type="submit">Préparer ma demande</button>
+  <p class="note">Prototype de lancement : la demande est enregistrée sur cet appareil et un message prêt à partager est généré. Elle n'est pas encore transmise à un réseau central de prestataires.</p>
+ </form><div class="success" id="needSuccess"></div>
+ </div>
+</div>
+<div class="modal" id="providerModal" role="dialog" aria-modal="true" aria-label="Inscription prestataire">
+ <div class="dialog"><div class="dialogtop"><h2>Devenir prestataire</h2><button class="close" onclick="closeModal('provider')">×</button></div>
+ <form id="providerForm">
+  <label>Nom de votre activité<input id="bizName" required placeholder="Ex. Atelier Ndiaye"></label>
+  <label>Service proposé<select id="bizCat" required><option value="">Choisir</option><option>Réparation téléphone</option><option>Informatique</option><option>Plomberie</option><option>Électricité</option><option>Livraison</option><option>Autre service</option></select></label>
+  <label>Zone d'intervention<select id="bizZone" required><option value="">Choisir</option><option>Sangalkam</option><option>Rufisque</option><option>Dakar</option><option>Plusieurs zones</option></select></label>
+  <label>Contact WhatsApp<input id="bizPhone" required inputmode="tel" placeholder="77 000 00 00"></label>
+  <label>Courte description<textarea id="bizDesc" rows="2" placeholder="Votre expérience, horaires, services…"></textarea></label>
+  <button class="btn primary" type="submit">Préparer mon inscription</button>
+  <p class="note">L'inscription commerciale et les offres payantes seront activées après vérification des prestataires et configuration du paiement. Aucun paiement n'est demandé sur cette version.</p>
+ </form><div class="success" id="providerSuccess"></div>
+ </div>
+</div>
+<script>
+function openModal(which){document.getElementById(which==='need'?'needModal':'providerModal').classList.add('show')}
+function closeModal(which){document.getElementById(which==='need'?'needModal':'providerModal').classList.remove('show')}
+function chooseCategory(cat){document.getElementById('needCat').value=cat;openModal('need')}
+function searchServices(){let q=document.getElementById('search').value.trim();let z=document.getElementById('zone').value;document.getElementById('results').scrollIntoView({behavior:'smooth'});if(q||z){document.querySelector('#results .empty').innerHTML='<b>Recherche prise en compte.</b> Aucun prestataire vérifié ne correspond encore à votre recherche. Publiez votre besoin gratuitement pour signaler la demande.'}}
+document.getElementById('needForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const d={type:document.getElementById('needCat').value,description:document.getElementById('needDesc').value,zone:document.getElementById('needZone').value,name:document.getElementById('needName').value,phone:document.getElementById('needPhone').value,date:new Date().toISOString()};
+ const arr=JSON.parse(localStorage.getItem('bn_needs')||'[]');arr.push(d);localStorage.setItem('bn_needs',JSON.stringify(arr));
+ const msg=`Bonjour, je publie un besoin sur Besoin Maintenant.%0AService : ${encodeURIComponent(d.type)}%0ADescription : ${encodeURIComponent(d.description)}%0AZone : ${encodeURIComponent(d.zone)}%0APrénom : ${encodeURIComponent(d.name)}%0AContact : ${encodeURIComponent(d.phone)}`;
+ const box=document.getElementById('needSuccess');box.style.display='block';box.innerHTML='Votre demande est prête. Appuyez ci-dessous pour l’envoyer à Besoin Maintenant sur WhatsApp. Elle sera ensuite traitée par l’équipe.<br><br><textarea rows="5" readonly>'+decodeURIComponent(msg.replaceAll('%0A','\n'))+'</textarea><a class="btn" style="background:var(--ink);color:white;margin-top:8px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/221776687644?text='+msg+'">Envoyer sur WhatsApp</a><button class="btn" style="background:#edf2ee;color:var(--ink);margin-top:8px" type="button" onclick="copyNeed()">Copier le message</button>';
+});
+function copyNeed(){let t=document.querySelector('#needSuccess textarea');t.select();document.execCommand('copy');}
+document.getElementById('providerForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const d={name:document.getElementById('bizName').value,category:document.getElementById('bizCat').value,zone:document.getElementById('bizZone').value,phone:document.getElementById('bizPhone').value,description:document.getElementById('bizDesc').value,date:new Date().toISOString()};
+ const arr=JSON.parse(localStorage.getItem('bn_providers')||'[]');arr.push(d);localStorage.setItem('bn_providers',JSON.stringify(arr));
+ const text=`Inscription prestataire — Besoin Maintenant\nActivité : ${d.name}\nService : ${d.category}\nZone : ${d.zone}\nWhatsApp : ${d.phone}\nDescription : ${d.description}`;
+ const box=document.getElementById('providerSuccess');box.style.display='block';box.innerHTML='Votre fiche est prête. Envoyez-la à l’équipe Besoin Maintenant sur WhatsApp pour demander la validation de votre inscription.<br><br><textarea rows="5" readonly>'+text+'</textarea><a class="btn" style="background:var(--ink);color:white;margin-top:8px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/221776687644?text='+encodeURIComponent(text)+'">Envoyer ma fiche sur WhatsApp</a><button class="btn" style="background:#edf2ee;color:var(--ink);margin-top:8px" type="button" onclick="copyProvider()">Copier ma fiche</button>';
+});
+function copyProvider(){let t=document.querySelector('#providerSuccess textarea');t.select();document.execCommand('copy');}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+</script>
+</body></html>
