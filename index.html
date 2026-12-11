@@ -64,7 +64,7 @@ form{display:grid;gap:11px}label{font-size:13px;font-weight:750}label input,labe
  <section class="searchbox">
   <div class="searchrow">
    <input id="search" placeholder="Quel service recherchez-vous ?" aria-label="Recherche">
-   <select id="zone"><option value="">Toute la zone</option><option>Sangalkam</option><option>Rufisque</option><option>Dakar</option></select>
+   <select id="zone"><option value="">Toute la zone</option><option>Sangalkam</option><option>Rufisque</option><option>Dakar</option><option>Ndiakhirate</option><option>Keur Ndiaye Lo</option><option>Cité Doudou Basse</option><option>Nouvelles Horizon</option></select>
    <button class="btn" style="background:var(--ink);color:white" onclick="searchServices()">Rechercher</button>
   </div>
  </section>
@@ -104,7 +104,7 @@ form{display:grid;gap:11px}label{font-size:13px;font-weight:750}label input,labe
  <form id="needForm">
   <label>Quel service recherchez-vous ?<select id="needCat" required><option value="">Choisir une catégorie</option><option>Réparation téléphone</option><option>Informatique</option><option>Plomberie</option><option>Électricité</option><option>Livraison</option><option>Autre service</option></select></label>
   <label>Décrivez votre besoin<textarea id="needDesc" rows="3" required placeholder="Ex. Mon téléphone ne charge plus…"></textarea></label>
-  <label>Votre zone<select id="needZone" required><option value="">Choisir</option><option>Sangalkam</option><option>Rufisque</option><option>Dakar</option></select></label>
+  <label>Votre zone<select id="needZone" required><option value="">Choisir</option><option>Sangalkam</option><option>Rufisque</option><option>Dakar</option><option>Ndiakhirate</option><option>Keur Ndiaye Lo</option><option>Cité Doudou Basse</option><option>Nouvelles Horizon</option></select></label>
   <label>Votre prénom<input id="needName" required placeholder="Prénom"></label>
   <label>Votre numéro WhatsApp<input id="needPhone" required inputmode="tel" placeholder="Ex. 77 000 00 00"></label>
   <button class="btn primary" type="submit">Préparer ma demande</button>
@@ -117,7 +117,7 @@ form{display:grid;gap:11px}label{font-size:13px;font-weight:750}label input,labe
  <form id="providerForm">
   <label>Nom de votre activité<input id="bizName" required placeholder="Ex. Atelier Ndiaye"></label>
   <label>Service proposé<select id="bizCat" required><option value="">Choisir</option><option>Réparation téléphone</option><option>Informatique</option><option>Plomberie</option><option>Électricité</option><option>Livraison</option><option>Autre service</option></select></label>
-  <label>Zone d'intervention<select id="bizZone" required><option value="">Choisir</option><option>Sangalkam</option><option>Rufisque</option><option>Dakar</option><option>Plusieurs zones</option></select></label>
+  <label>Zone d'intervention<select id="bizZone" required><option value="">Choisir</option><option>Sangalkam</option><option>Rufisque</option><option>Dakar</option><option>Ndiakhirate</option><option>Keur Ndiaye Lo</option><option>Cité Doudou Basse</option><option>Nouvelles Horizon</option><option>Plusieurs zones</option></select></label>
   <label>Contact WhatsApp<input id="bizPhone" required inputmode="tel" placeholder="77 000 00 00"></label>
   <label>Courte description<textarea id="bizDesc" rows="2" placeholder="Votre expérience, horaires, services…"></textarea></label>
   <button class="btn primary" type="submit">Préparer mon inscription</button>
