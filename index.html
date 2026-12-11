@@ -151,7 +151,7 @@ function renderProviders(list){
   const detail=document.createElement('small'); detail.textContent=provider.service_category+' · '+provider.intervention_zone; card.appendChild(detail);
   if(provider.description){const desc=document.createElement('p'); desc.textContent=provider.description; card.appendChild(desc);}
   const pill=document.createElement('span'); pill.className='pill'; pill.textContent='Prestataire vérifié'; card.appendChild(pill);
-  const digits=(provider.whatsapp_phone||'').replace(/\\D/g,'');
+  const digits=(provider.whatsapp_phone||'').replace(/\D/g,'');
   const waNumber=digits.startsWith('221')?digits:(digits.length===9?'221'+digits:digits);
   const contact=document.createElement('a'); contact.className='btn'; contact.style.cssText='background:var(--ink);color:white;margin-top:10px;text-decoration:none'; contact.href='https://wa.me/'+waNumber; contact.target='_blank'; contact.rel='noopener'; contact.textContent='Contacter sur WhatsApp'; card.appendChild(contact);
   box.appendChild(card);
