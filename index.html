@@ -108,7 +108,7 @@ form{display:grid;gap:11px}label{font-size:13px;font-weight:750}label input,labe
   <label>Votre prénom<input id="needName" required placeholder="Prénom"></label>
   <label>Votre numéro WhatsApp<input id="needPhone" required inputmode="tel" placeholder="Ex. 77 000 00 00"></label>
   <button class="btn primary" type="submit">Préparer ma demande</button>
-  <p class="note">Prototype de lancement : la demande est enregistrée sur cet appareil et un message prêt à partager est généré. Elle n'est pas encore transmise à un réseau central de prestataires.</p>
+  <p class="note">Votre demande est enregistrée dans la base centrale. Un message WhatsApp est également préparé pour contacter notre équipe.</p>
  </form><div class="success" id="needSuccess"></div>
  </div>
 </div>
@@ -121,11 +121,16 @@ form{display:grid;gap:11px}label{font-size:13px;font-weight:750}label input,labe
   <label>Contact WhatsApp<input id="bizPhone" required inputmode="tel" placeholder="77 000 00 00"></label>
   <label>Courte description<textarea id="bizDesc" rows="2" placeholder="Votre expérience, horaires, services…"></textarea></label>
   <button class="btn primary" type="submit">Préparer mon inscription</button>
-  <p class="note">L'inscription commerciale et les offres payantes seront activées après vérification des prestataires et configuration du paiement. Aucun paiement n'est demandé sur cette version.</p>
+  <p class="note">Votre fiche est enregistrée dans la base centrale et reste en attente de validation. Aucun paiement n'est demandé sur cette version.</p>
  </form><div class="success" id="providerSuccess"></div>
  </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const supabaseClient = window.supabase.createClient(
+  'https://oicydgahdmzfnjenidyu.supabase.co',
+  'sb_publishable_YqMYelbmxuRzrH5US3mSNw_kY3Tle1t'
+);
 function openModal(which){document.getElementById(which==='need'?'needModal':'providerModal').classList.add('show')}
 function closeModal(which){document.getElementById(which==='need'?'needModal':'providerModal').classList.remove('show')}
 function chooseCategory(cat){document.getElementById('needCat').value=cat;openModal('need')}
@@ -146,20 +151,36 @@ function showPreparedMessage(box, intro, message, whatsappUrl, copyLabel) {
  });
  box.appendChild(copy);
 }
-document.getElementById('needForm').addEventListener('submit', e => {
+document.getElementById('needForm').addEventListener('submit', async e => {
  e.preventDefault();
  const d = {type:document.getElementById('needCat').value.trim(),description:document.getElementById('needDesc').value.trim(),zone:document.getElementById('needZone').value.trim(),name:document.getElementById('needName').value.trim(),phone:document.getElementById('needPhone').value.trim(),date:new Date().toISOString()};
- const saved = saveLocally('bn_needs', d);
+ saveLocally('bn_needs', d);
  const message = ['Bonjour, je publie un besoin sur Besoin Maintenant.','Service : '+d.type,'Description : '+d.description,'Zone : '+d.zone,'Prénom : '+d.name,'Contact : '+d.phone].join('\n');
- const intro = saved ? 'Votre demande est prête et enregistrée sur cet appareil. Appuyez ci-dessous pour l’envoyer à Besoin Maintenant sur WhatsApp.' : 'Votre demande est prête. L’enregistrement local a échoué, mais vous pouvez tout de même l’envoyer sur WhatsApp.';
+ let intro;
+ try {
+  const { error } = await supabaseClient.from('needs').insert({first_name:d.name,service_category:d.type,description:d.description,zone:d.zone,whatsapp_phone:d.phone});
+  if (error) throw error;
+  intro = 'Votre demande a bien été enregistrée dans notre base centrale. Pour contacter également notre équipe, appuyez sur WhatsApp ci-dessous.';
+ } catch (error) {
+  console.error('Erreur Supabase (demande) :', error);
+  intro = 'La base centrale n’a pas pu recevoir votre demande. Vous pouvez tout de même l’envoyer à notre équipe sur WhatsApp.';
+ }
  showPreparedMessage(document.getElementById('needSuccess'),intro,message,'https://wa.me/221776687644?'+new URLSearchParams({text:message}).toString(),'Copier le message');
 });
-document.getElementById('providerForm').addEventListener('submit', e => {
+document.getElementById('providerForm').addEventListener('submit', async e => {
  e.preventDefault();
  const d = {name:document.getElementById('bizName').value.trim(),category:document.getElementById('bizCat').value.trim(),zone:document.getElementById('bizZone').value.trim(),phone:document.getElementById('bizPhone').value.trim(),description:document.getElementById('bizDesc').value.trim(),date:new Date().toISOString()};
- const saved = saveLocally('bn_providers', d);
+ saveLocally('bn_providers', d);
  const message = ['Inscription prestataire — Besoin Maintenant','Activité : '+d.name,'Service : '+d.category,'Zone : '+d.zone,'WhatsApp : '+d.phone,'Description : '+d.description].join('\n');
- const intro = saved ? 'Votre fiche est prête et enregistrée sur cet appareil. Envoyez-la à l’équipe Besoin Maintenant sur WhatsApp pour demander la validation de votre inscription.' : 'Votre fiche est prête. L’enregistrement local a échoué, mais vous pouvez tout de même l’envoyer à l’équipe sur WhatsApp.';
+ let intro;
+ try {
+  const { error } = await supabaseClient.from('providers').insert({business_name:d.name,service_category:d.category,intervention_zone:d.zone,whatsapp_phone:d.phone,description:d.description || null});
+  if (error) throw error;
+  intro = 'Votre inscription a bien été enregistrée dans notre base centrale. Elle est en attente de validation par l’équipe Besoin Maintenant.';
+ } catch (error) {
+  console.error('Erreur Supabase (prestataire) :', error);
+  intro = 'La base centrale n’a pas pu recevoir votre inscription. Envoyez tout de même votre fiche à notre équipe sur WhatsApp.';
+ }
  showPreparedMessage(document.getElementById('providerSuccess'),intro,message,'https://wa.me/221776687644?'+new URLSearchParams({text:message}).toString(),'Copier ma fiche');
 });
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
