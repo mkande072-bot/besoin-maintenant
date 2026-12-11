@@ -81,7 +81,7 @@ form{display:grid;gap:11px}label{font-size:13px;font-weight:750}label input,labe
  </section>
  <section class="panel" id="results">
   <div class="panelhead"><div><h2>Prestataires disponibles</h2><p class="sub">Les professionnels inscrits dans votre zone.</p></div><span class="tag">LANCEMENT</span></div>
-  <div class="empty"><b>Nous accueillons nos premiers prestataires.</b> Aucun professionnel vérifié n'est encore affiché. Vous êtes prestataire ? Rejoignez le lancement.</div>
+  <div id="providerList" class="empty"><b>Chargement des prestataires…</b>Veuillez patienter.</div>
  </section>
  <section class="cta">
   <div><h2>Vous proposez un service ? Trouvez vos prochains clients.</h2><p>Inscrivez votre activité et découvrez nos offres de visibilité.</p></div>
@@ -134,7 +134,49 @@ const supabaseClient = window.supabase.createClient(
 function openModal(which){document.getElementById(which==='need'?'needModal':'providerModal').classList.add('show')}
 function closeModal(which){document.getElementById(which==='need'?'needModal':'providerModal').classList.remove('show')}
 function chooseCategory(cat){document.getElementById('needCat').value=cat;openModal('need')}
-function searchServices(){let q=document.getElementById('search').value.trim();let z=document.getElementById('zone').value;document.getElementById('results').scrollIntoView({behavior:'smooth'});if(q||z){document.querySelector('#results .empty').innerHTML='<b>Recherche prise en compte.</b> Aucun prestataire vérifié ne correspond encore à votre recherche. Publiez votre besoin gratuitement pour signaler la demande.'}}
+let approvedProviders = [];
+function renderProviders(list){
+ const box = document.getElementById('providerList');
+ box.replaceChildren();
+ if(!list.length){
+  const b=document.createElement('b'); b.textContent='Aucun prestataire vérifié pour le moment.';
+  box.appendChild(b);
+  const p=document.createElement('p'); p.textContent='Vous pouvez publier votre besoin gratuitement. De nouveaux professionnels seront affichés après validation.';
+  box.appendChild(p); box.className='empty'; return;
+ }
+ box.className='cards';
+ list.forEach(provider=>{
+  const card=document.createElement('article'); card.className='pro';
+  const name=document.createElement('strong'); name.textContent=provider.business_name; card.appendChild(name);
+  const detail=document.createElement('small'); detail.textContent=provider.service_category+' · '+provider.intervention_zone; card.appendChild(detail);
+  if(provider.description){const desc=document.createElement('p'); desc.textContent=provider.description; card.appendChild(desc);}
+  const pill=document.createElement('span'); pill.className='pill'; pill.textContent='Prestataire vérifié'; card.appendChild(pill);
+  const digits=(provider.whatsapp_phone||'').replace(/\\D/g,'');
+  const waNumber=digits.startsWith('221')?digits:(digits.length===9?'221'+digits:digits);
+  const contact=document.createElement('a'); contact.className='btn'; contact.style.cssText='background:var(--ink);color:white;margin-top:10px;text-decoration:none'; contact.href='https://wa.me/'+waNumber; contact.target='_blank'; contact.rel='noopener'; contact.textContent='Contacter sur WhatsApp'; card.appendChild(contact);
+  box.appendChild(card);
+ });
+}
+async function loadApprovedProviders(){
+ const box=document.getElementById('providerList');
+ try{
+  const {data,error}=await supabaseClient.from('providers').select('business_name,service_category,intervention_zone,whatsapp_phone,description').eq('validation_status','approved').order('created_at',{ascending:false});
+  if(error) throw error;
+  approvedProviders=data||[];
+  renderProviders(approvedProviders);
+ }catch(error){
+  console.error('Erreur chargement prestataires :',error);
+  box.className='empty'; box.textContent='Impossible de charger les prestataires pour le moment. Réessayez dans quelques instants.';
+ }
+}
+function searchServices(){
+ const q=document.getElementById('search').value.trim().toLocaleLowerCase('fr');
+ const z=document.getElementById('zone').value;
+ document.getElementById('results').scrollIntoView({behavior:'smooth'});
+ const filtered=approvedProviders.filter(p=>(!q||(p.service_category+' '+p.business_name+' '+(p.description||'')).toLocaleLowerCase('fr').includes(q))&&(!z||p.intervention_zone===z||p.intervention_zone==='Plusieurs zones'));
+ renderProviders(filtered);
+}
+loadApprovedProviders();
 function saveLocally(key, item) {
  try { const current = JSON.parse(localStorage.getItem(key) || '[]'); current.push(item); localStorage.setItem(key, JSON.stringify(current)); return true; }
  catch (error) { console.warn('Enregistrement local indisponible :', error); return false; }
